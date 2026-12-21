@@ -3673,7 +3673,7 @@ SDL_GPScissor(int x, int y, int w, int h)
 
   // Try to reuse previous command
   _SDL_GPCommand *cmd = _SDL_GPPrevCommand(1);
-  if (cmd && cmd->cmd != _SDL_GP_COMMAND_SCISSOR) {
+  if (!cmd || cmd->cmd != _SDL_GP_COMMAND_SCISSOR) {
     cmd = _SDL_GPNextCommand();
   }
   if (!cmd) {
